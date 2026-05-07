@@ -1,0 +1,175 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Smart Worksheet Assistant | Async FastAPI + Web Worker</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="logo-area">
+                <h1>📝 Smart Worksheet Studio</h1>
+                <p>Async FastAPI | Web Workers | AJAX | Grid + Flexbox</p>
+            </div>
+            <div class="tech-badge">
+                <span>⚡ Async API</span>
+                <span>🧠 Web Worker</span>
+                <span>🔄 AJAX</span>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout: Left Form | Right Panel -->
+        <div class="main-grid">
+            <!-- LEFT COLUMN: Dynamic Worksheet Form (Flex + Grid inside) -->
+            <section class="form-section card">
+                <div class="section-title">
+                    <h2>📋 Lesson Plan Builder</h2>
+                    <p>Fill in the details to create your interactive worksheet</p>
+                </div>
+                <form id="worksheetForm" class="worksheet-form">
+                    <!-- Row using grid: 2-column pattern for compact fields -->
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="name">👤 Name</label>
+                            <input type="text" id="name" name="name" placeholder="Student/Teacher name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="date">📅 Date</label>
+                            <input type="date" id="date" name="date" value="2026-05-06" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="class">🏫 Class</label>
+                            <input type="text" id="class" name="class" placeholder="e.g., Grade 10A" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="teacher">👩‍🏫 Teacher</label>
+                            <input type="text" id="teacher" name="teacher" placeholder="Teacher name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="subject">📚 Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="e.g., Physics, History" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="grade">⭐ Grade</label>
+                            <input type="text" id="grade" name="grade" placeholder="e.g., A, B+">
+                        </div>
+                        <div class="input-group">
+                            <label for="unit">📖 Unit</label>
+                            <input type="text" id="unit" name="unit" placeholder="Unit name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="lesson">📌 Lesson</label>
+                            <input type="text" id="lesson" name="lesson" placeholder="Lesson title" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="topic">🎯 Topic</label>
+                            <input type="text" id="topic" name="topic" placeholder="Main topic of the lesson" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="content">📄 Content</label>
+                            <textarea id="content" name="content" rows="3" placeholder="Describe the core content, key concepts..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="skills">🧠 Skills</label>
+                            <input type="text" id="skills" name="skills" placeholder="Critical thinking, collaboration...">
+                        </div>
+                        <div class="input-group">
+                            <label for="attitudes">💡 Attitudes</label>
+                            <input type="text" id="attitudes" name="attitudes" placeholder="Curiosity, respect...">
+                        </div>
+                        <div class="input-group">
+                            <label for="values">🌱 Values</label>
+                            <input type="text" id="values" name="values" placeholder="Integrity, empathy...">
+                        </div>
+                        <div class="input-group">
+                            <label for="activities">⚙️ Activities</label>
+                            <input type="text" id="activities" name="activities" placeholder="Group work, experiments...">
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="materials">🛠️ Materials</label>
+                            <textarea id="materials" name="materials" rows="2" placeholder="Books, software, lab equipment..."></textarea>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="assessment">📊 Assessment</label>
+                            <textarea id="assessment" name="assessment" rows="2" placeholder="Quiz, presentation, project..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons (Flexbox) -->
+                    <div class="button-group">
+                        <button type="button" id="saveServerBtn" class="btn btn-primary">💾 Save to Server (Async AJAX)</button>
+                        <button type="button" id="workerAnalyzeBtn" class="btn btn-worker">⚙️ Run Web Worker Analysis</button>
+                        <button type="button" id="serverSuggestBtn" class="btn btn-server">🤖 Get Server AI Tips</button>
+                        <button type="reset" id="resetBtn" class="btn btn-reset">🔄 Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RIGHT COLUMN: Dynamic Results Panel -->
+            <aside class="results-panel">
+                <div class="section-title">
+                    <h2>📡 Real-time Intelligence</h2>
+                    <p>Web Worker & Server async responses</p>
+                </div>
+                
+                <!-- Worker Result Card -->
+                <div class="result-card worker-card">
+                    <div class="card-header">
+                        <span class="icon">🧠</span>
+                        <h3>Web Worker Analysis</h3>
+                        <span class="badge">Background Thread</span>
+                    </div>
+                    <div id="workerResult" class="result-content">
+                        <p class="placeholder">⚡ Click "Run Web Worker Analysis" to offload heavy computation to a background worker. UI remains fully responsive!</p>
+                    </div>
+                    <div class="loading-indicator" id="workerLoading" style="display: none;">
+                        <div class="spinner"></div> <span>Worker crunching data (simulated heavy task)...</span>
+                    </div>
+                </div>
+                
+                <!-- Server AI Tips Card -->
+                <div class="result-card server-card">
+                    <div class="card-header">
+                        <span class="icon">🤖</span>
+                        <h3>Server Async Recommendations</h3>
+                        <span class="badge">FastAPI + AJAX</span>
+                    </div>
+                    <div id="serverResult" class="result-content">
+                        <p class="placeholder">✨ Click "Get Server AI Tips" — async endpoint with intelligent suggestions.</p>
+                    </div>
+                    <div class="loading-indicator" id="serverLoading" style="display: none;">
+                        <div class="spinner"></div> <span>Server processing (async sleep + logic)...</span>
+                    </div>
+                </div>
+                
+                <!-- Save Status Card -->
+                <div class="result-card save-card">
+                    <div class="card-header">
+                        <span class="icon">💾</span>
+                        <h3>Worksheet Storage</h3>
+                        <span class="badge">Async POST</span>
+                    </div>
+                    <div id="saveResult" class="result-content">
+                        <p class="placeholder">📌 Save your worksheet to the FastAPI backend. Data stored in memory.</p>
+                    </div>
+                    <div class="loading-indicator" id="saveLoading" style="display: none;">
+                        <div class="spinner"></div> <span>Saving worksheet asynchronously...</span>
+                    </div>
+                </div>
+                
+                <!-- Live status updates -->
+                <div class="info-note">
+                    <p>✅ <strong>Technology demo:</strong> Async FastAPI endpoints, Web Worker (non-blocking), AJAX fetch, CSS Grid+Flexbox, fully responsive.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js" defer></script>
+</body>
+</html>
